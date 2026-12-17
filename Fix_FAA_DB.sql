@@ -1,0 +1,26 @@
+SELECT COUNT(*) FROM FAA2025_RAW;
+
+SELECT *
+FROM FAA2025_RAW
+FETCH FIRST 5 ROWS ONLY;
+
+-- Output all column headers for AI
+SELECT column_id, column_name, data_type
+FROM user_tab_columns
+WHERE table_name = 'FAA2025_RAW'
+ORDER BY column_id;
+
+
+-- Check if any dates are duplicated (PK for a table)
+SELECT INCIDENT_DATE, COUNT(DISTINCT "TIME") AS DISTINCT_TIMES
+FROM FAA2025_RAW
+WHERE "TIME" IS NOT NULL
+GROUP BY INCIDENT_DATE
+HAVING COUNT(DISTINCT "TIME") > 1
+FETCH FIRST 10 ROWS ONLY;
+
+-- Fix the date issue
+ALTER TABLE STRIKE_REPORT ADD (
+    INCIDENT_TIME VARCHAR2(50),
+    TIME_OF_DAY   VARCHAR2(50)
+);
